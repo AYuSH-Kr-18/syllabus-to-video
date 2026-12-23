@@ -1,0 +1,27 @@
+[
+ {
+  "id": "2.1",
+  "seconds": 13.145,
+  "pause": 4.0,
+  "cues": [
+   0.0,
+   6.69,
+   7.98,
+   10.02,
+   11.5
+  ],
+  "text": "Less matter in the same space means a piece of ice is about eight percent lighter than water of the same size. So it floats. Now think of a lake in winter. Where does the ice form: at the top, or at the bottom?"
+ },
+ {
+  "id": "2.2",
+  "seconds": 12.349,
+  "pause": 0,
+  "cues": [
+   0.0,
+   1.13,
+   5.36,
+   10.43
+  ],
+  "text": "At the top. The ice becomes a lid that keeps the cold air away from the water below. Near the bottom it stays around four degrees, and the fish swim on until spring. All because of a pattern full of holes."
+ }
+]

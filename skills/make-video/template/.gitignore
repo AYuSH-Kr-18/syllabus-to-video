@@ -1,0 +1,9 @@
+.voice/
+benchmark.json
+studio/node_modules/
+studio/build/
+studio/out/
+studio/public/*/*.wav
+!studio/public/sfx/*.wav
+videos/*/renders/
+__pycache__/

@@ -1,0 +1,27 @@
+[
+ {
+  "id": "1.1",
+  "seconds": 11.874,
+  "pause": 0,
+  "cues": [
+   0.0,
+   2.49,
+   3.6,
+   7.6,
+   9.92
+  ],
+  "text": "Drop an ice cube into a glass of water. It floats. That looks normal, but it's one of the strangest things in your kitchen. Most substances do the opposite: the solid sinks in its own liquid."
+ },
+ {
+  "id": "1.2",
+  "seconds": 11.318,
+  "pause": 0,
+  "cues": [
+   0.0,
+   2.21,
+   6.09,
+   9.55
+  ],
+  "text": "So what's different about water? In liquid water, the tiny molecules crowd close together. When it freezes, they lock into a pattern full of holes. Same molecules, more space."
+ }
+]

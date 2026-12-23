@@ -1,0 +1,11 @@
+{
+  "voice": { "af_heart": 0.6, "af_bella": 0.4 },
+  "speed": 0.93,
+  "language": "en-us",
+  "warm_voice": true,
+  "look": "storybook",
+  "sound_effects": true,
+  "subtitles": true,
+  "height": 1080,
+  "cool": true
+}

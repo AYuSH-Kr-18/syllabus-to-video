@@ -1,0 +1,28 @@
+{
+ "1.2": [
+  {
+   "head": "Ice",
+   "text": "The same molecules in more space",
+   "why": "They lock into rings with holes"
+  },
+  {
+   "head": "Density",
+   "text": "How much matter fits in a space",
+   "why": "Ice about 0.92, water 1.00 grams per cubic centimetre"
+  }
+ ],
+ "2.1": [
+  {
+   "head": "Ice floats",
+   "text": "It is about 8% less dense than water",
+   "why": "0.92 compared with 1.00"
+  }
+ ],
+ "2.2": [
+  {
+   "head": "Lakes freeze from the top",
+   "text": "",
+   "why": "The ice shelters the water, and the fish, below"
+  }
+ ]
+}

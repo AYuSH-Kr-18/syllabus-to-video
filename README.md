@@ -205,7 +205,7 @@ Yes. Tell Claude what to change; only the changed chapters are rendered again.
 | [Remotion](https://www.remotion.dev), draws the video | [Its own licence](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md): free for individuals, non-profits and companies of up to 3 people. **Larger companies need a paid licence.** |
 | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), the voice | Apache 2.0 |
 | [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx), runs the voice | MIT; it installs phonemizer and eSpeak NG, which are GPL 3 |
-| [Sora](https://github.com/sora-xor/sora-font), the font | SIL Open Font License |
+| [Sora](https://github.com/sora-xor/sora-font), the font | [SIL Open Font License](skills/make-video/template/studio/public/Sora-OFL.txt) |
 | [ffmpeg](https://ffmpeg.org) | LGPL or GPL |
 
 Only the font is included here. Everything else comes from its makers when you set up.

@@ -17,12 +17,12 @@ export const L1 = scenes(1, raw, {
   scenes: {
     "1.1": ({ t, at, on }) => {
       const fall = on(0, 0.3, undefined, 0.9), sink = on(3, 1.2, undefined, 1.6), bob = 9 * Math.sin((t - at(1)) * 2.2) * on(0, 1.2);
-      return <><Svg><Ground to={1800} /><Who x={300} y={596} s={1.16} who="mira" /><Glass x={820} y={640} s={1.45} tint="#a9d8ea" /><Ice x={820} y={200 + 376 * fall + bob * 0.5} turn={-8 + bob * 0.6} />
-        <g opacity={on(3)}><Glass x={1430} y={640} s={1.45} tint="#f3d27a" /><circle cx={1430} cy={420 + 372 * sink} r={56} fill="#d9a531" {...line} /></g></Svg>
-        <T x={620} y={926} w={400} align="center" size={42} bold color={S.greenInk} o={on(1)}>ice in water floats</T><T x={1130} y={926} w={600} align="center" size={42} bold color={S.redInk} o={on(3, 2)}>wax in melted wax sinks</T></>;
+      return <><Svg><Ground y={868} to={1800} /><Who x={300} y={564} s={1.16} who="mira" /><Glass x={820} y={608} s={1.45} tint="#a9d8ea" /><Ice x={820} y={200 + 344 * fall + bob * 0.5} turn={-8 + bob * 0.6} />
+        <g opacity={on(3)}><Glass x={1430} y={608} s={1.45} tint="#f3d27a" /><circle cx={1430} cy={470 + 290 * sink} r={56} fill="#d9a531" {...line} /></g></Svg>
+        <T x={620} y={892} w={400} align="center" size={42} bold color={S.greenInk} o={on(1)}>ice in water floats</T><T x={1130} y={892} w={600} align="center" size={42} bold color={S.redInk} o={on(3, 2)}>wax in melted wax sinks</T></>;
     },
     "1.2": ({ t, on }) => <><Card x={110} y={330} w={440} h={440} o={1} /><Card x={630} y={330} w={440} h={440} o={on(2)} />
-      <Svg>{CROWD.map(([x, y], i) => <Molecule key={i} x={330 + x * 1.15 + 5 * Math.sin(t * 2 + i)} y={550 + y * 1.15 + 5 * Math.cos(t * 1.7 + i * 2)} turn={i * 47} />)}<Arrow from={[562, 550]} to={[618, 550]} v={on(2)} color={S.blue} />
+      <Svg>{CROWD.map(([x, y], i) => <Molecule key={i} x={330 + x * 1.32 + 5 * Math.sin(t * 2 + i)} y={550 + y * 1.32 + 5 * Math.cos(t * 1.7 + i * 2)} turn={i * 47} />)}<Arrow from={[562, 550]} to={[618, 550]} v={on(2)} color={S.blue} />
         <g opacity={on(2, 0.4)}>{RING.map(([a, b], i) => <Molecule key={i} x={850 + 140 * a} y={550 + 140 * b} turn={i * 60} />)}<circle cx={850} cy={550} r={74} fill="none" stroke={S.yellow} strokeWidth={8} strokeDasharray="16 14" opacity={on(2, 2.2)} /></g></Svg>
       <T x={110} y={250} w={440} align="center" size={44} bold o={on(1)}>liquid: crowded</T><T x={630} y={250} w={440} align="center" size={44} bold o={on(2)}>ice: locked in rings</T><T x={750} y={528} w={200} align="center" size={34} bold color={S.yellowInk} o={on(2, 2.2)}>a hole</T>
       <T x={110} y={830} w={960} align="center" size={50} bold color={S.greenInk} o={on(3)}>same molecules, more space</T></>,

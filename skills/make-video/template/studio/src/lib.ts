@@ -2,7 +2,12 @@ import { Easing, interpolate } from "remotion";
 import raw from "../../settings.json";
 
 /** The user's choices, from settings.json at the top of the project. */
-export const settings = raw as { look: "storybook" | "night"; sound_effects: boolean };
+export const settings = raw as {
+  look: "storybook" | "night" | "slate";
+  mode?: "story" | "coding" | "hardware" | "finance" | "math";
+  goal?: "deep-mastery" | "exam" | "curiosity";
+  sound_effects: boolean;
+};
 export const FPS = 30;
 export type Beat = { id: string; seconds: number; pause: number; cues: number[]; text: string; start: number };
 export const LEAD = 3.4; // seconds the chapter map is shown before the voice starts; tools/assemble.py and stills.py use the same numbers

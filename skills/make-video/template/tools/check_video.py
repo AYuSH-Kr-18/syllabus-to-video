@@ -2,8 +2,8 @@
 Usage: check_video.py <video>"""
 import json, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-from common import SETTINGS, limit, video
-limit(); v = str(video(sys.argv[1]) / "renders" / f"{sys.argv[1]}.mp4"); W, H = 96, 46
+from common import SETTINGS, final_video, limit, video
+limit(); name = sys.argv[1]; v = str(final_video(name)); W, H = 96, 46
 clock = lambda s: f"{int(s // 60):02}:{s % 60:04.1f}"
 
 def picture():
@@ -28,11 +28,13 @@ def sound():
 
 def subtitles():
     if not SETTINGS["subtitles"]: return ["subtitles are off"]
+    srt = video(name) / "renders" / f"{name}.srt"
+    txt = srt.read_text(encoding="utf-8") if srt.exists() else subprocess.run(["ffmpeg", "-v", "error", "-i", v, "-map", "0:s:0", "-f", "srt", "-"], capture_output=True, text=True, check=True).stdout
     s = lambda x: sum(float(a) * m for a, m in zip(x.replace(",", ".").split(":"), (3600, 60, 1)))
-    c = [(s(a), s(b)) for a, b in re.findall(r"(\S+) --> (\S+)", open(re.sub(r"\.mp4$", ".srt", v), encoding="utf-8").read())]
+    c = [(s(a), s(b)) for a, b in re.findall(r"(\S+) --> (\S+)", txt)]
     return [f"{len(c)} subtitles, {sum(c[i][1] > c[i + 1][0] + .002 for i in range(len(c) - 1))} overlaps, {sum(b <= a for a, b in c)} with no length, last ends {clock(c[-1][1])}"]
 
 i = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_chapters", "-of", "json", v], capture_output=True, text=True).stdout)
-print(", ".join(f"{s['codec_type']} {float(s['duration']):.1f} s" for s in i["streams"]), "|", len(i["chapters"]), "chapters")
+print(", ".join(f"{s['codec_type']} {float(s.get('duration') or 0):.1f} s" for s in i["streams"]), "|", len(i["chapters"]), "chapters")
 with ThreadPoolExecutor(3) as p:
     for r in [p.submit(f) for f in (picture, sound, subtitles)]: print(*r.result(), sep="\n")

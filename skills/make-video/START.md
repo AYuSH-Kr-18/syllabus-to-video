@@ -1,65 +1,57 @@
-# Before the first minute of video
+# Before the first minute of video (Grill-style Upfront Intake)
 
-Read `preferences.md` and the newest `videos/*/brief.md` if they exist. Whatever they settle becomes the
-recommended answer; ask again only for what is new in this video. Look through the materials first, so the questions
-fit them.
+In the ideal run, **the user answers everything upfront and has zero involvement during the build**. Run this phase like a design-tree interview (`grilling`): gather facts silently first, interview in crisp numbered rounds until no branch of the tree is left silently assumed, check hardware and limits, present one complete AFK Pre-Flight Card, and then build end-to-end without stopping.
 
-Ask with AskUserQuestion, up to four questions at a time. Put the recommended answer first, and say in each option
-what it costs or changes. Offer "Decide for me" in the first round: it takes every default below.
+## Gather facts silently first (never ask what you can read)
+Before asking a single question:
+1. Read `~/.cache/make-video/preferences.md` (or legacy `./preferences.md`) and scan every page/outline of the input materials so you know topics, complexity, diagram/code/math/finance density, and likely missing pieces.
+2. Run `python3 <skill_template>/tools/setup.py check` to learn CPU, RAM, NVIDIA GPU / Vulkan support, Gemini CLI availability, and whether `~/.cache/make-video/` runtime and `benchmark.json` are already cached.
 
-## Round 1: the video
-| Question | Default | What the others change |
-|---|---|---|
-| Who is it for, and what do they already know? | A beginner who knows only everyday things | More knowledge means a shorter video that skips basics |
-| Exam or curiosity? | Exam, if the materials look like a course | Exam adds definitions to copy, the main diagrams redrawn, and answers to likely questions |
-| How long? | As long as the topics need, with your estimate from the materials | A fixed length means fewer topics or less depth; say which |
-| One video or parts? | One connected video | Parts are easier to finish and re-watch, and each needs its own opening |
+## Grill rounds (clear the entire design frontier)
+Ask each round in plain numbered chat questions, mapping every unsettled branch whose prerequisites are already met. Word every question so `"yes"` or `"defaults"` accepts your recommended answer, while inviting nuance in the user's own words:
 
-Also settle the language and any materials still missing. Only English has been tested. The voice also has Spanish, French,
-Hindi, Italian and Brazilian Portuguese; the included font has Latin letters only, so Hindi needs another font.
+```markdown
+❓ **Q1 - <Title>:** <concise question with trade-offs & options>
 
-## Round 2: how to work
-| Question | Default | What the others change |
-|---|---|---|
-| How many approval stops? | 4: topic map, script, sample chapter, final | 2 (script, final) or 1 (final) is less waiting, with more to redo if the direction is wrong |
-| Who reviews the script first? | Gemini if `setup.py check` found it, else Claude | Gemini is a second opinion, and sends the script to Google |
-| Full speed or cooler and quieter? | Cooler: two thirds of the processor | Full speed is faster, hotter and louder (`"cool": false`) |
-| Picture size? | 1080p | 720p draws faster and makes smaller files (`"height": 720`) |
+➡️ Recommended: <exact default>
+```
 
-## This computer
-Write `cool`, `height` and `language` to `settings.json` now, so the test measures what they chose. Run `python3 tools/setup.py check` and show the result in plain words: what the computer has, what is missing and how
-to get it on this system, what will be downloaded, and how to remove it. Then ask before installing. After a yes:
+Keep probing downstream branches across tight follow-up rounds until the frontier is empty (no silent assumptions about scope, viewer background, or delivery):
 
-    python3 tools/setup.py install --yes
-    python3 tools/setup.py benchmark      # makes the example for real, about a minute
+### Frontier Round 1 — Context, Scope & Destination
+Cover every unsettled item on this first frontier:
+- **Destination & cleanup (`output_dir` / `keep`):** Where to save `<video>.mp4` (suggest `./` or `~/Videos`), whether to keep **only the MP4** (`"keep": "video"`, subtitles embedded inside `.mp4`, temp folder auto-deleted once approved) or **MP4 + `_notes.md` study notes** (`"keep": "video+notes"`).
+- **Domain mode (`modes/<mode>.md`) & goal:** Auto-detected (`coding`, `hardware`, `finance`, `math`, or `story`) paired with `"goal"` (`deep-mastery`, `exam`, or `curiosity`).
+- **Audience context, emphasis & exclusions:** Exactly what the viewer already knows vs what pre-training basics to include first (avoiding Expertise Reversal), what misconceptions/exam traps to hit hardest, and whether any parts of the materials should be skipped or added.
+- **Connected running specimen & length:** Propose **one concrete running specimen** carried end-to-end across all chapters, an estimated duration, and **one connected video** vs split parts.
+- **Language & material gaps:** Settle spoken language (English tested; Spanish/French/Hindi/Italian/Brazilian Portuguese exist in voice, though bundled Sora font is Latin-only so Hindi needs another font) and any missing source files.
 
-## Round 3: style, from samples
-- **Voice:** `python3 tools/say.py --samples videos/<video>/samples "<two or three sentences from their topic>"`, for the language set in
-  `settings.json`. Give the folder's full path so they can listen, then ask.
-- **Look:** `storybook` (cream paper) or `night` (dark). Show the paths
-  of `looks/storybook.png` and `looks/night.png` in this skill's folder. Both suit stories, everyday examples, law, business, history and
-  gentle science. For a subject that needs another look, such as circuits or heavy maths, draw two or three style
-  stills of their topic and let them choose.
-- **Speed, sound effects, subtitles:** defaults 0.93 (slightly slow), on, on.
+### Setup, Benchmark & Voice/Look Sampling (between Round 1 and Round 2)
+Once Round 1 answers land:
+1. Run `python3 <skill_template>/tools/new_video.py <video> --out "<output_dir>" --keep <keep>` to create `<work>` (`<output_dir>/.make-video-tmp-<video>/`), copy source materials into `<work>/videos/<video>/materials/`, and write initial `cool`, `height`, `language`, `mode`, `goal` into `settings.json`.
+2. Show the hardware summary and ask consent only if packages/models in `~/.cache/make-video/` still need downloading (`python3 tools/setup.py install --yes`), then run `python3 tools/setup.py benchmark` if `benchmark.json` does not exist yet.
+3. Generate real audio samples on their topic:
+   `python3 tools/say.py --samples videos/<video>/samples "<two or three sentences from their topic>"`
+   Note the default `look` from `modes/<mode>.md` and list the paths of `looks/storybook.png`, `looks/night.png`, and `looks/slate.png`.
 
-Write the style answers to `settings.json` and the rest to `videos/<video>/brief.md`.
+### Frontier Round 2 — Autonomy, Quality, Style & Overnight Plan
+Cover all remaining unsettled branches:
+- **Hands-off AFK vs manual checkpoints (`stops`):** Default **`"afk"` (zero mid-build involvement—runs Topic Map → Script → Reviews → Sample Check → All Renders → Verify unattended, stopping ONLY at the finished video)** vs `2 stops` (script, final) vs `4 stops`.
+- **Voice & Look:** Pick from the generated topic audio clips and look PNGs (`storybook`, `night`, `slate`, or custom). Speed (`0.93`), sound effects (`true`), subtitles (`true`).
+- **Compute, Resolution & Reviewer:** `cool: true` (2/3 cores) vs full speed, `gpu: "auto"` (auto `--gl=vulkan`/`angle` on 3D scenes), `1080p` vs `720p`, Gemini CLI first-review if installed (offloads first pass and trims Claude token usage; sends script to Google) vs Claude-only.
+- **AFK / Overnight continuity plan:** Ask whether the user expects to walk away or leave long builds running overnight (so you include the unattended `python3 tools/afk.py <video>` watcher instructions on the pre-flight sheet).
 
-## The page before starting
-Run `python3 tools/setup.py estimate <minutes>`, then tell them, on one page:
-1. **What they get:** topic, length, number of chapters, voice, look, files.
-2. **This computer:** the parts that matter, and what was installed where.
-3. **Time here:** the computer time as a range, from the test on this computer.
-4. **Claude's part:** its time and tokens from the estimate, and that a long video may need several sessions on a smaller plan
-   (`/usage` shows what is left; the work resumes from `status.md`). Their own approval time comes on top.
-5. **Alternatives**, for each main part and only where they fit this video:
+If answers open any final nuance (e.g. a custom font, part cutoff, or specific exam diagram emphasis), ask one quick clarifying round until **nothing is silently assumed**. Save `"mode"`, `"goal"`, `"stops"`, and style fields to `settings.json` and the complete context to `videos/<video>/brief.md`.
 
-   | Part | Chosen | Better when |
-   |---|---|---|
-   | Voice | Kokoro, free and local | Their own recording is warmest, but has to be read aloud and timed by hand. Paid online voices sound more natural, cost money, and receive the script. |
-   | Pictures | Drawn in code with Remotion | Manim for heavy maths. Slides with this voice when speed matters more than animation. |
-   | Length | From the brief | Shorter, or 720p, on a slow computer. |
+## The AFK Pre-Flight Card (before starting)
+Run `python3 tools/setup.py estimate <minutes>`, then present **one complete summary page** before any build step begins:
+1. **Locked plan & paths:** Domain mode, goal, running specimen, chapter estimate, `<output_dir>/<video>.mp4`, `"keep"` rule, temporary workspace `<work>` (deleted after your final approval), and `"stops": "afk"`.
+2. **Checked system state:** CPU threads used, RAM, GPU / Vulkan 3D status, shared cache ready in `~/.cache/make-video/`, Gemini CLI status.
+3. **Time & AFK ETA:** Computer time range (`voice` + `layout check` + `render` + `join`), Claude authoring/review range, and **total AFK wall-clock range**.
+4. **Usage limit & token budget check:** Estimated output tokens (`~Nk` + source reading) and realistic 5-hour quota-window outlook (whether it fits cleanly in 1 window, or spans multiple windows). State honestly:
+   - **Running in this interactive session:** I will work hands-off until the finished `.mp4` is verified (`status.md` saves after every beat/chapter), *though if an interactive session hits a hard quota cap the chat UI waits until your limit resets*.
+   - **Unattended overnight auto-resume (`claude` CLI):** To leave it completely unattended overnight even across usage-limit resets, run `python3 tools/afk.py <video>` inside `<work>`—it launches headless `claude -p` steps from `status.md`, sleeps cleanly until the limit resets, and keeps resuming until `Rendered, joined and checked` completes.
+5. **Alternatives (only where relevant):** Own voice recording vs Kokoro, Manim vs Remotion for heavy symbolic math, `720p` or shorter length on slower PCs.
+6. **Known limits:** Claude cannot hear audio or watch live motion, two reviews can still miss a subtle error, and source materials + scripts go to Claude (plus Google if Gemini CLI review is enabled).
 
-6. **Limits:** Claude cannot hear the voice or watch the motion, and can still get a fact wrong after two reviews. The
-   voice and pictures stay on this computer; the materials and script are read by Claude, as in any Claude session.
-
-End by asking whether to start.
+End by confirming **"Ready to start hands-off?"** (or handing over the exact `afk.py` command if they prefer launching overnight from terminal).

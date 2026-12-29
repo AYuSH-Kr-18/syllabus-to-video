@@ -59,7 +59,7 @@ def beats(text):
     for ch in re.split(r"^## ", text, flags=re.M)[1:]:
         for b in re.split(r"^### ", ch, flags=re.M)[1:]:
             pause = re.search(r"^PAUSE: (\S+)", b, flags=re.M)
-            yield b.split()[0], re.search(r"^SAY: (.*)$", b, flags=re.M)[1], float(pause[1]) if pause else 0
+            yield b.split()[0], re.search(r"^SAY: (.*)$", b, flags=re.M)[1].strip(), float(pause[1]) if pause else 0
 
 def sentences(t):
     return re.split(r"(?<=[.?!:।])\s+", t)

@@ -4,8 +4,14 @@
   "language": "en-us",
   "warm_voice": true,
   "look": "storybook",
+  "mode": "story",
+  "goal": "deep-mastery",
   "sound_effects": true,
   "subtitles": true,
   "height": 1080,
-  "cool": true
+  "cool": true,
+  "gpu": "auto",
+  "output_dir": "",
+  "keep": "video",
+  "stops": "afk"
 }
